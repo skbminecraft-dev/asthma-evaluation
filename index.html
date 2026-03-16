@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policy Evaluation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; padding: 1.5rem; background: #fff; color: #222; }
+  .section-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.25rem; color: #888; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .tab { padding: 8px 20px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; font-weight: 500; cursor: pointer; background: #fff; color: #555; transition: all 0.15s; }
+  .tab.active-strength { background: #E8F5EF; border-color: #0F6E56; color: #0F6E56; }
+  .tab.active-weakness { background: #FCEBEB; border-color: #A32D2D; color: #A32D2D; }
+  .panel { display: none; border-radius: 12px; border: 1px solid #e0e0e0; overflow: hidden; }
+  .panel.visible { display: block; }
+  .panel-header { padding: 1rem 1.25rem; }
+  .panel-header.strength { background: #E8F5EF; }
+  .panel-header.weakness { background: #FCEBEB; }
+  .panel-title { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .panel-title.strength { color: #0F6E56; }
+  .panel-title.weakness { color: #A32D2D; }
+  .panel-subtitle { font-size: 13px; color: #666; }
+  .panel-body { border-top: 1px solid #e0e0e0; }
+  .item { display: flex; gap: 16px; padding: 14px 1.25rem; border-bottom: 1px solid #f0f0f0; align-items: flex-start; }
+  .item:last-child { border-bottom: none; }
+  .item-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .item-name { font-size: 14px; font-weight: 500; color: #111; margin-bottom: 4px; }
+  .item-desc { font-size: 13px; line-height: 1.6; color: #555; }
+  .stat { display: inline-block; font-weight: 500; padding: 1px 6px; border-radius: 4px; }
+  .stat.green { background: #E8F5EF; color: #0F6E56; }
+  .stat.red { background: #FCEBEB; color: #A32D2D; }
+</style>
+</head>
+<body>
+
+<div class="section-label">Policy evaluation — Clean Air Act & related frameworks</div>
+
+<div class="tabs">
+  <button class="tab active-strength" onclick="show('strengths', this, 'active-strength')">Strengths</button>
+  <button class="tab" onclick="show('weaknesses', this, 'active-weakness')">Weaknesses & Gaps</button>
+</div>
+
+<div class="panel visible" id="strengths">
+  <div class="panel-header strength">
+    <div class="panel-title strength">What the current framework gets right</div>
+    <div class="panel-subtitle">Where existing policy has delivered measurable public health gains</div>
+  </div>
+  <div class="panel-body">
+    <div class="item">
+      <div class="item-icon">📈</div>
+      <div>
+        <div class="item-name">Proven return on investment</div>
+        <div class="item-desc">An EPA cost-benefit analysis of Clean Air Act regulation between 1970 and 1990 found benefits exceeding costs by <span class="stat green">40 to 1</span> — a ratio that demonstrates the framework's capacity to deliver population health gains at scale and provides a strong economic argument for expanding its scope.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">🏭</div>
+      <div>
+        <div class="item-name">Individual pollutant standards work</div>
+        <div class="item-desc">National Ambient Air Quality Standards for ozone, PM2.5, and other pollutants have driven measurable reductions in air pollution nationally since 1970. The removal of lead from gasoline — made possible by Clean Air Act authority — stands as one of the most successful environmental health interventions in U.S. history.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">🗺️</div>
+      <div>
+        <div class="item-name">EJSCREEN identifies the problem</div>
+        <div class="item-desc">The EPA's own environmental justice screening tool consistently flags San Bernardino communities as among the highest percentile nationally for PM2.5, diesel emissions, and proximity to hazardous sites — meaning the evidence base for targeted intervention already exists within the federal system.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">💊</div>
+      <div>
+        <div class="item-name">Medi-Cal provides a coverage foundation</div>
+        <div class="item-desc">California's Medicaid expansion covers asthma medications, physician visits, and emergency care for low-income residents. While access gaps remain severe, the coverage infrastructure exists and can be strengthened without building a new system from scratch.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">💰</div>
+      <div>
+        <div class="item-name">SB 535 creates a funding pathway</div>
+        <div class="item-desc">California's cap-and-trade investment law directs a minimum of 25% of revenues to disadvantaged communities — including San Bernardino's overburdened neighborhoods. This provides an existing state mechanism to fund clean air and public health interventions without new appropriations.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="weaknesses">
+  <div class="panel-header weakness">
+    <div class="panel-title weakness">Where the framework falls short</div>
+    <div class="panel-subtitle">Critical gaps that sustain asthma disparities in San Bernardino</div>
+  </div>
+  <div class="panel-body">
+    <div class="item">
+      <div class="item-icon">⚠️</div>
+      <div>
+        <div class="item-name">No cumulative impact standard</div>
+        <div class="item-desc">The Clean Air Act evaluates each pollutant source in isolation. San Bernardino's <span class="stat red">4,200+ warehouses</span> each meet individual permit standards, yet their combined diesel emissions push communities well beyond safe exposure thresholds. No federal or state mechanism currently requires a cumulative assessment before new industrial permits are issued.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">⏱️</div>
+      <div>
+        <div class="item-name">Regulatory lag leaves communities exposed for decades</div>
+        <div class="item-desc">PM2.5 — the fine particulate matter most harmful to respiratory health — was not separately regulated until <span class="stat red">27 years</span> after the Clean Air Act passed, despite evidence of its harm. This pattern of regulatory delay means communities bear the burden of exposure long before policy catches up.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">📊</div>
+      <div>
+        <div class="item-name">Pollution burdens fall unequally by race</div>
+        <div class="item-desc">Research by Tessum et al. (2019) found that Black Americans are exposed to <span class="stat red">56% more PM2.5</span> than they generate through consumption, while White Americans experience <span class="stat green">17% less</span> exposure than they generate. Current policy produces cleaner air on average while allowing racial disparities in exposure to persist and widen.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">📋</div>
+      <div>
+        <div class="item-name">CEQA enforcement breaks down at the local level</div>
+        <div class="item-desc">California's environmental review law requires air quality assessment before major development — but San Bernardino County's CEQA analysis for the Bloomington Business Park was found faulty by courts for failing to adequately assess cumulative health impacts. State law exists; local implementation failed the community.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">🏥</div>
+      <div>
+        <div class="item-name">Healthcare access gaps undercut coverage gains</div>
+        <div class="item-desc">Low-income asthma patients in San Bernardino are <span class="stat red">5x more likely to be uninsured</span> and twice as likely to lack a usual source of care. Healthcare professional shortage areas are concentrated in the same ZIP codes bearing the highest pollution burden — meaning those most exposed have the least access to treatment.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, tab, activeClass) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active-strength', 'active-weakness'));
+  document.getElementById(id).classList.add('visible');
+  tab.classList.add(activeClass);
+}
+</script>
+
+</body>
+</html>
